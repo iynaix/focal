@@ -20,6 +20,7 @@ pub struct MangoMonitor {
     pub y: i32,
     pub width: i32,
     pub height: i32,
+    pub transform: String,
     pub scale: f32,
     pub active: bool,
 }
@@ -49,8 +50,17 @@ fn to_focal_monitor(mon: &MangoMonitor) -> FocalMonitor {
         w: mon.width,
         h: mon.height,
         scale: mon.scale,
-        // TODO: rotation not included????
-        rotation: Rotation::Normal,
+        rotation: match mon.transform.as_str() {
+            "normal" => Rotation::Normal,
+            "90" => Rotation::Normal90,
+            "270" => Rotation::Normal270,
+            "180" => Rotation::Normal180,
+            "flipped" => Rotation::Flipped,
+            "flipped-90" => Rotation::Flipped90,
+            "flipped-180" => Rotation::Flipped180,
+            "flipped-270" => Rotation::Flipped270,
+            _ => unimplemented!("Invalid monitor transform"),
+        },
         focused: mon.active,
     }
 }
