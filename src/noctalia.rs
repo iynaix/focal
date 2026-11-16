@@ -129,6 +129,8 @@ pub struct NoctaliaScreenshot;
 
 /// helper to add optional args for noctalia based on screenshot args
 fn handle_noctalia_args(mut cmd: Command, args: &FocalScreenshotArgs) -> Result<Command> {
+    cmd.arg("--no-append-mode-suffix");
+
     if args.ocr.is_some() {
         cmd.arg("--no-annotate")
             .arg("--no-copy-to-clipboard")
